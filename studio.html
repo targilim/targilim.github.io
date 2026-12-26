@@ -2,11 +2,18 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#1c3232;font:16px/1.5 Arial;background:radial-gradient(ellipse at top right,#edf1ea,transparent 65%),linear-gradient(140deg,#fff0db,#efeee9 47%,#e6eeeb);min-height:100vh}header{background:white;border-bottom:1px solid #e4e4de}header div,main{width:min(94%,1310px);margin:auto}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header img{width:175px;display:block}header a:last-child img{width:145px}a{color:#284f4c;text-decoration:none;font-weight:bold}a:hover{text-decoration:underline}main{padding:16px 0 32px}.grid{display:grid;grid-template-columns:minmax(350px,33%) 1fr;gap:24px;align-items:start;margin:16px 0}section,aside{background:white;box-shadow:0 16px 55px #253d3710;border-radius:28px;padding:clamp(18px,2.2vw,34px);min-width:0}section{position:sticky;top:14px}h1,h2{font-size:clamp(25px,2.5vw,36px);letter-spacing:-1px;line-height:1.12;margin:5px 0 12px}small{color:#ae6739;font-weight:bold;font-size:12px;letter-spacing:1px}p,footer{font-size:14px;color:#596763;margin:4px 0 16px}button,input,select{font:inherit;color:inherit}button{border:none;background:#eef1ee;padding:9px 15px;border-radius:11px;cursor:pointer;font-weight:bold}button:hover{box-shadow:0 0 0 2px #55837c}button:disabled{opacity:.45}button.active,#three{background:#254e4a;color:white}#stl{background:#f7e2c6;color:#643817}#fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px}label{font-size:14px;font-weight:bold;display:block;min-width:0}input,select{width:100%;border:1px solid #dfe4df;background:#fafbf9;padding:10px;border-radius:12px;margin-top:6px;min-width:0;accent-color:#285650;font-size:16px;font-weight:400}input[type=range]{padding:0}input[type=color]{height:42px;padding:5px}input:invalid{border-color:#ae4330}.wide{grid-column:1/-1}label span{float:left;color:#717d79;font-size:12px;font-weight:400;direction:ltr}hr{border:0;border-top:1px solid #e5e9e4;margin:17px 0}.downloads{display:flex;gap:10px;margin:12px 0}.downloads button{flex:1;padding:13px 5px}canvas{width:100%;display:block;aspect-ratio:1.42;touch-action:none;cursor:grab;filter:drop-shadow(0 14px 10px #243b3820)}.stage{border:1px solid #e8ebe6;border-radius:21px;background:linear-gradient(135deg,#fdfefd,#eef2ee);overflow:hidden;margin:12px 0}#size{display:block;text-align:center;padding:9px;color:#485e59}#parts{display:flex;gap:6px;margin:8px 0}#parts:empty{display:none}#status{font-size:14px;color:#296451}#status:before{content:"";display:inline-block;width:9px;height:9px;background:#52a477;border-radius:50%;margin-left:7px}#err{color:#a93220}footer{text-align:center}#zoom{width:105px}#switch{max-width:240px;margin:0}#label{font-weight:bold}header a{max-width:48%}header img,header a:last-child img{max-width:100%}
 @media(max-width:860px){.grid{display:flex;flex-direction:column;gap:14px}section,aside{width:100%;position:static}section{order:-1}canvas{height:clamp(205px,36vh,340px);object-fit:contain}#switch{max-width:48%}#status{display:none}header a{max-width:44%}section button{font-size:14px;padding:7px 10px}.stage{margin:7px 0}#size{font-size:14px}h2{margin-bottom:4px}}
+#floating{display:none}
+@media(max-width:860px){
+#floating:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;position:fixed;top:0;left:0;right:0;background:#f4f7f4f7;z-index:5;box-shadow:0 5px 18px #17383124;pointer-events:none;font-size:13px}
+#floating canvas{height:min(21vh,155px);width:51%;filter:none}
+html{scroll-padding-top:min(24vh,175px)}
+aside{padding-bottom:32px}}
 </style>
 <header><div><a href="./"><img src="logo.png" alt="למידה מעוצבת"></a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></div></header>
-<main><div class="row"><a href="models.html?studio=1">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
+<main><div class="row"><a href="models.html?v=5">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
 <div class="grid"><aside><small>התאמה אישית</small><h1></h1><p id="hint"></p><p>המידות במילימטרים. השינויים מוצגים מיד.</p><div id="fields"></div><hr><label>צבע להמחשה<input type="color" id="paint" value="#32635f"></label><div id="err" role="alert"></div><hr><div id="label"></div><div class="downloads"><button id="three">הורדת 3MF ↓</button><button id="stl">הורדת STL ↓</button></div><p>הקובץ מכיל את הגאומטריה של החלק המוצג. את הצבע והגדרות ההדפסה בוחרים בתוכנת החיתוך.</p><button id="reset">איפוס מידות</button></aside>
 <section><div class="row"><div><small>תצוגה חיה</small><h2></h2></div><div><button id="iso" class="active">תלת־ממד</button> <button id="flat">מבט על</button></div></div><div id="parts"></div><div class="stage"><canvas width="1080" height="760" aria-label="תצוגת הדגם"></canvas><b id="size"></b></div><div class="row"><p>גררו לסיבוב הדגם</p><label>תקריב <input type="range" id="zoom" min="65" max="180" value="100"></label></div><p id="note"></p></section></div><footer>למידה מעוצבת · אילנית פניז׳ל גלמן</footer></main><script>
+
 const round=x=>Math.round(x*10000)/10000,PI=Math.PI
 function oval(w,h=w,x=0,y=0,n=96,fn=()=>1){return Array.from({length:n},(_,i)=>{let a=2*PI*i/n,r=fn(a);return [x+w*r*Math.cos(a)/2,y+h*r*Math.sin(a)/2]})}
 function rect(w,h,r=0,x=0,y=0){
@@ -251,7 +258,7 @@ if(parts.length>1)parts.forEach((p,i)=>{let b=document.createElement('button');b
 }
 choose(piece)
 }catch(e){
-parts=[];cv.width=1080;$('#size').textContent='';$('#err').textContent=e.message;$('#status').textContent='נדרש תיקון';$('#three').disabled=$('#stl').disabled=true
+parts=[];cv.width=1080;document.querySelector('#floating')?.setAttribute('hidden','');$('#size').textContent='';$('#err').textContent=e.message;$('#status').textContent='נדרש תיקון';$('#three').disabled=$('#stl').disabled=true
 }}
 function schedule(){
 $('#three').disabled=$('#stl').disabled=true;$('#status').textContent='מעדכן תצוגה'
@@ -301,5 +308,16 @@ cv.onpointerdown=e=>{px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)
 cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){angle+=(e.clientX-px)*.012;el=Math.max(-PI/2,Math.min(PI/2,el+(e.clientY-py)*.012));px=e.clientX;py=e.clientY;$('#iso').classList.add('active');$('#flat').classList.remove('active');redraw()}}
 function save(ext){if(!parts.length||updating)return;let f=parts[piece].f,name=catalog[id][0]+'-'+(piece+1),a=document.createElement('a');a.href=URL.createObjectURL(ext==='3mf'?threeMF(f,name):new Blob([stl(f)],{type:'model/stl'}));a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('#three').onclick=()=>save('3mf');$('#stl').onclick=()=>save('stl');openTool()
+
+const floating=document.createElement('div'),mini=document.createElement('canvas'),caption=document.createElement('b')
+mini.width=540;mini.height=380;floating.id='floating';floating.append(mini,caption);floating.setAttribute('aria-hidden','true');document.body.append(floating)
+function syncMini(){
+const g=mini.getContext('2d');g.clearRect(0,0,540,380);g.drawImage(cv,0,0,540,380)
+caption.textContent=$('#size').innerText
+}
+function pin(){
+floating.hidden=cv.getBoundingClientRect().bottom>65||!parts.length
+}
+addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin()
 
 </script></html>
