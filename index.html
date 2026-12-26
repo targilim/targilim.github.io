@@ -1,9 +1,10 @@
 <!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>למידה מעוצבת | אילנית פניז׳ל גלמן</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;color:#153968;font:18px/1.55 Arial;background:#f7fafc}header,footer{background:white}nav,main,footer div{width:min(1140px,92%);margin:auto}nav,section{display:flex;align-items:center;justify-content:space-between}nav img{width:224px;display:block}a,button{color:inherit;font:inherit;cursor:pointer;font-weight:bold}a{text-decoration:none}nav a:hover{text-decoration:underline}section{margin:26px auto 42px;padding:4% 6%;background:linear-gradient(115deg,#aeeade,#ecfbfa 55%,#e2f2ff);border-radius:32px}section div{max-width:510px}svg{width:43%}h1{font-size:clamp(40px,5vw,68px);line-height:1.03;letter-spacing:-2px;margin:12px 0}em,b{font-style:normal;color:#00766e}p{color:#435974;margin:12px 0 24px}.cta,button{display:inline-block;border:none;background:#153968;color:white;padding:11px 23px;border-radius:40px}h2{font-size:32px;margin:14px 0}article{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:50px}article button{border:1px solid #dce8ed;text-align:right;border-radius:22px;padding:25px;background:white;color:inherit;transition:.2s}article button:hover{transform:translateY(-4px);box-shadow:0 12px 24px #17396015}strong{display:block;font-size:23px;margin-top:16px}span{display:block;font-weight:400;margin:5px 0 19px;color:#465f77}i{font:bold 20px Arial;display:inline-grid;place-items:center;background:#d7f6ee;width:62px;height:54px;border-radius:16px;direction:ltr}button:nth-child(3n+2) i{background:#ddecff}button:nth-child(3n) i{background:#e6f6ce}dialog{border:none;color:inherit;width:min(520px,92%);border-radius:24px;padding:30px}dialog::backdrop{background:#09264899}dialog form button{float:left;padding:4px 13px}dialog h2{font-size:25px}dialog button{margin:4px}footer div{padding:30px 0}output{display:block;margin-top:14px}
-@media(max-width:850px){article{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){nav img{width:166px}nav{font-size:15px}nav a:nth-child(2){display:none}section{flex-direction:column;padding:26px 20px;margin:14px auto 24px}svg{width:75%;max-height:190px}article{grid-template-columns:1fr}h2{font-size:26px}}
+@media(max-width:850px){article{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){nav img{width:166px}nav{font-size:15px}header nav a:nth-child(2){display:none}section{flex-direction:column;padding:26px 20px;margin:14px auto 24px}svg{width:75%;max-height:190px}article{grid-template-columns:1fr}h2{font-size:26px}}
+nav>img{max-width:51%}nav a:last-child{width:min(190px,42%);display:block}nav a:last-child img{width:100%}dialog nav{width:100%;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid #dae7ee}dialog nav>img{width:170px}dialog nav a:last-child{width:min(142px,42%)}dialog{padding:18px 24px 28px}
 </style>
-<header><nav><img src="logo.png" alt="למידה מעוצבת – אילנית פניז׳ל גלמן"><a href="#topics">תחומי למידה</a><a href="https://targilim.com">תרגול מתמטיקה ↖</a></nav></header>
+<header><nav><img src="logo.png" alt="למידה מעוצבת – אילנית פניז׳ל גלמן"><a href="#topics">תחומי למידה</a><a href="https://targilim.com"><img src="targilim.png" alt="אתר תרגילים"></a></nav></header>
 <main><section><div><b>מרחב למידה לצוותי חינוך ולתלמידים</b><h1>מרעיון בכיתה<br><em>לתוצר בידיים</em></h1><p>איך הופכים דף נייר לגשר או ציור לדגם תלת־ממדי? כאן תמצאו ניסויים, משחקים ומדריכים שאפשר לנסות כבר בשיעור הקרוב.</p><a class="cta" href="#topics">לבחירת פעילות ↓</a></div>
 <svg viewBox="0 0 420 340" aria-hidden="true">
 <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#56e3db"/><stop offset="1" stop-color="#1676ad"/></linearGradient><g id="plate"><path fill="#163e70" d="M40 190v20l170 87 170-87v-20Z"/><path fill="url(#a)" d="M40 190l170-87 170 87-170 87Z"/></g></defs>
@@ -19,14 +20,15 @@ const items=[
 ['3D','מידול והדפסה בתלת־ממד','תכנון תג שם לתיק ב־Tinkercad','לשלבי המידול','גררו תיבה למשטח וקבעו מידות של 60 × 25 מ״מ וגובה של 3 מ״מ.','הוסיפו גליל מסוג Hole בקוטר 5 מ״מ ובגובה 6 מ״מ. מקמו את מרכזו 6 מ״מ מהקצה, סמנו את שני הגופים ובחרו Group.','הניחו משטח עבודה על התג והוסיפו טקסט בגובה 1 מ״מ. ודאו שהטקסט אינו מכסה את החור. אחדו וייצאו כ־STL.'],
 ['STEM','אתגרי STEM','כמה מטבעות יחזיק גשר מנייר?','לניסוי בכיתה','הניחו שני ספרים בגובה זהה במרחק 15 ס״מ זה מזה. הניחו עליהם דף ובמרכזו הוסיפו מטבעות זהים בזה אחר זה. רשמו כמה החזיק לפני שקרס.','קפלו דף זהה בצורת אקורדיון כך שהקפלים יימתחו מספר לספר. חזרו על הבדיקה באותו מרחק.','איזו צורה נשאה יותר משקל? הציעו קיפול נוסף ובדקו את התחזית שלכם.'],
 ['×','משחקים לימודיים','חמישה אתגרי כפל עם משוב מיידי','למשחק'],
-['▶','קורסים דיגיטליים','מידול עצמאי ב־Tinkercad מהצעד הראשון','לפתיחת הקורס'],
+['▶','קורסים דיגיטליים','מידול עצמאי ב־Tinkercad מהצעד הראשון','לפרטי הקורס'],
 ['✎','כלים לצוותי הוראה','כרטיס יציאה קצר לסיכום שיעור','לכרטיס היציאה','הקדישו את שתי הדקות האחרונות של השיעור לשלוש שאלות. אפשר לענות בכתב, בהקלטה או בציור.','מה הצלחתי לעשות היום בעצמי? מה עזר לי כשנתקלתי בקושי? מה הייתי רוצה לנסות שוב?','לקראת המפגש הבא בחרו קושי שחזר בכמה תשובות ופתחו בהדגמה קצרה שלו.']];
 const d=document.querySelector('dialog'),area=document.querySelector('#body');
+const brands=document.querySelector("header nav").cloneNode(true);brands.children[1].remove();d.prepend(brands);
 items.forEach(([icon,title,desc,label,...steps],j)=>{
 const c=document.createElement('button');c.innerHTML='<i>'+icon+'</i><strong>'+title+'</strong><span>'+desc+'</span><b>'+label+' ←</b>';
 document.querySelector('article').append(c);
 c.onclick=()=>{
-if(j===4){location.href='https://tinkercad-ilanit.sitetargilim.chatgpt.site/';return}
+if(j===4){document.querySelector("#title").textContent=desc;area.innerHTML='<p>20 שיעורים ושני פרויקטים אישיים לכיתה י׳. מתחילים במחזיק מפתחות וממשיכים למעמד לטלפון.</p><a class="cta" href="https://tinkercad-ilanit.sitetargilim.chatgpt.site/">לקורס המלא ↖</a>';d.showModal();return}
 document.querySelector('#title').textContent=desc;
 area.innerHTML=steps.map(x=>'<p>'+x+'</p>').join('');
 if(j===3)game();d.showModal()}});
@@ -36,3 +38,4 @@ let a=rand(),b=rand(),r=a*b;n++;
 area.innerHTML='<p>שאלה '+n+' מתוך 5</p><h2 dir="ltr">'+a+' × '+b+' = ?</h2>';
 for(let v of [r,r+a,r-b].sort(()=>Math.random()-.5)){let t=document.createElement('button');t.textContent=v;area.append(t);t.onclick=()=>{area.querySelectorAll('button').forEach(x=>x.disabled=true);if(v===r)s++;area.insertAdjacentHTML('beforeend','<output>'+(v===r?'נכון מאוד!':'התשובה הנכונה היא '+r)+'</output><button>'+(n===5?'לתוצאות':'לשאלה הבאה')+'</button>');area.lastChild.onclick=next;area.lastChild.focus()}}}next()}
 </script></html>
+
