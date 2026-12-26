@@ -10,7 +10,7 @@ html{scroll-padding-top:min(24vh,175px)}
 aside{padding-bottom:32px}}
 </style>
 <header><div><a href="./"><img src="logo.png" alt="למידה מעוצבת"></a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></div></header>
-<main><div class="row"><a href="models.html?v=5">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
+<main><div class="row"><a href="models.html?v=7">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
 <div class="grid"><aside><small>התאמה אישית</small><h1></h1><p id="hint"></p><p>המידות במילימטרים. השינויים מוצגים מיד.</p><div id="fields"></div><hr><label>צבע להמחשה<input type="color" id="paint" value="#32635f"></label><div id="err" role="alert"></div><hr><div id="label"></div><div class="downloads"><button id="three">הורדת 3MF ↓</button><button id="stl">הורדת STL ↓</button></div><p>הקובץ מכיל את הגאומטריה של החלק המוצג. את הצבע והגדרות ההדפסה בוחרים בתוכנת החיתוך.</p><button id="reset">איפוס מידות</button></aside>
 <section><div class="row"><div><small>תצוגה חיה</small><h2></h2></div><div><button id="iso" class="active">תלת־ממד</button> <button id="flat">מבט על</button></div></div><div id="parts"></div><div class="stage"><canvas width="1080" height="760" aria-label="תצוגת הדגם"></canvas><b id="size"></b></div><div class="row"><p>גררו לסיבוב הדגם</p><label>תקריב <input type="range" id="zoom" min="65" max="180" value="100"></label></div><p id="note"></p></section></div><footer>למידה מעוצבת · אילנית פניז׳ל גלמן</footer></main><script>
 
@@ -229,7 +229,7 @@ frame=requestAnimationFrame(()=>{if(!parts.length)return
 const current=parts[piece],color=$('#paint').value
 paint(cv,current,angle,el,color,$('#zoom').value/100)
 $('#size').innerHTML='<bdi dir="ltr">'+dims(current.f).join(' × ')+'</bdi> מ״מ'
-$('#label').textContent='ייצוא להדפסה · '+current.name
+syncMini();pin();$('#label').textContent='ייצוא להדפסה · '+current.name
 $('#status').textContent='המחולל מוכן'
 })
 }
@@ -319,5 +319,6 @@ function pin(){
 floating.hidden=cv.getBoundingClientRect().bottom>65||!parts.length
 }
 addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin()
+
 
 </script></html>
