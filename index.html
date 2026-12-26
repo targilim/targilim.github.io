@@ -4,7 +4,7 @@
 @media(max-width:850px){article{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){nav img{width:166px}nav{font-size:15px}header nav a:nth-child(2){display:none}section{flex-direction:column;padding:26px 20px;margin:14px auto 24px}svg{width:75%;max-height:190px}article{grid-template-columns:1fr}h2{font-size:26px}}
 nav>img{max-width:51%}nav a:last-child{width:min(190px,42%);display:block}nav a:last-child img{width:100%}dialog nav{width:100%;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid #dae7ee}dialog nav>img{width:170px}dialog nav a:last-child{width:min(142px,42%)}dialog{padding:18px 24px 28px}
 </style>
-<header><nav><img src="logo.png" alt="למידה מעוצבת – אילנית פניז׳ל גלמן"><a href="#topics">תחומי למידה</a><a href="https://targilim.com"><img src="targilim.png" alt="אתר תרגילים"></a></nav></header>
+<header><nav><img src="logo.png" alt="למידה מעוצבת – אילנית פניז׳ל גלמן"><a href="#topics">תחומי למידה</a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></nav></header>
 <main><section><div><b>מרחב למידה לצוותי חינוך ולתלמידים</b><h1>מרעיון בכיתה<br><em>לתוצר בידיים</em></h1><p>איך הופכים דף נייר לגשר או ציור לדגם תלת־ממדי? כאן תמצאו ניסויים, משחקים ומדריכים שאפשר לנסות כבר בשיעור הקרוב.</p><a class="cta" href="#topics">לבחירת פעילות ↓</a></div>
 <svg viewBox="0 0 420 340" aria-hidden="true">
 <defs><linearGradient id="a" x2="1" y2="1"><stop stop-color="#56e3db"/><stop offset="1" stop-color="#1676ad"/></linearGradient><g id="plate"><path fill="#163e70" d="M40 190v20l170 87 170-87v-20Z"/><path fill="url(#a)" d="M40 190l170-87 170 87-170 87Z"/></g></defs>
@@ -17,7 +17,7 @@ nav>img{max-width:51%}nav a:last-child{width:min(190px,42%);display:block}nav a:
 <script>
 const items=[
 ['AI','בינה מלאכותית בחינוך','סיפור אחד בשלוש רמות קריאה','להנחיה לדוגמה','העתיקו לכלי הבינה המלאכותית את ההנחיה הבאה בלי לכלול פרטים אישיים של תלמידים.','כתבו סיפור בן 80 מילים על זרע שנבט בחממה. הכינו שתי גרסאות נוספות, אחת במשפטים קצרים ואחת עם אוצר מילים עשיר יותר. שמרו על רצף האירועים והוסיפו שאלת הסקה משותפת.','השוו בין הגרסאות. האם בכל אחת מהן יש מספיק רמזים כדי לענות על השאלה?'],
-['3D','מידול והדפסה בתלת־ממד','תכנון תג שם לתיק ב־Tinkercad','לשלבי המידול','גררו תיבה למשטח וקבעו מידות של 60 × 25 מ״מ וגובה של 3 מ״מ.','הוסיפו גליל מסוג Hole בקוטר 5 מ״מ ובגובה 6 מ״מ. מקמו את מרכזו 6 מ״מ מהקצה, סמנו את שני הגופים ובחרו Group.','הניחו משטח עבודה על התג והוסיפו טקסט בגובה 1 מ״מ. ודאו שהטקסט אינו מכסה את החור. אחדו וייצאו כ־STL.'],
+['3D','מידול והדפסה בתלת־ממד','מחוללים ליצירת דגמים להדפסה','לכל המחוללים','גררו תיבה למשטח וקבעו מידות של 60 × 25 מ״מ וגובה של 3 מ״מ.','הוסיפו גליל מסוג Hole בקוטר 5 מ״מ ובגובה 6 מ״מ. מקמו את מרכזו 6 מ״מ מהקצה, סמנו את שני הגופים ובחרו Group.','הניחו משטח עבודה על התג והוסיפו טקסט בגובה 1 מ״מ. ודאו שהטקסט אינו מכסה את החור. אחדו וייצאו כ־STL.'],
 ['STEM','אתגרי STEM','כמה מטבעות יחזיק גשר מנייר?','לניסוי בכיתה','הניחו שני ספרים בגובה זהה במרחק 15 ס״מ זה מזה. הניחו עליהם דף ובמרכזו הוסיפו מטבעות זהים בזה אחר זה. רשמו כמה החזיק לפני שקרס.','קפלו דף זהה בצורת אקורדיון כך שהקפלים יימתחו מספר לספר. חזרו על הבדיקה באותו מרחק.','איזו צורה נשאה יותר משקל? הציעו קיפול נוסף ובדקו את התחזית שלכם.'],
 ['×','משחקים לימודיים','חמישה אתגרי כפל עם משוב מיידי','למשחק'],
 ['▶','קורסים דיגיטליים','מידול עצמאי ב־Tinkercad מהצעד הראשון','לפרטי הקורס'],
@@ -27,7 +27,7 @@ const brands=document.querySelector("header nav").cloneNode(true);brands.childre
 items.forEach(([icon,title,desc,label,...steps],j)=>{
 const c=document.createElement('button');c.innerHTML='<i>'+icon+'</i><strong>'+title+'</strong><span>'+desc+'</span><b>'+label+' ←</b>';
 document.querySelector('article').append(c);
-c.onclick=()=>{
+c.onclick=()=>{if(j===1){location.href='models.html';return}
 if(j===4){document.querySelector("#title").textContent=desc;area.innerHTML='<p>20 שיעורים ושני פרויקטים אישיים לכיתה י׳. מתחילים במחזיק מפתחות וממשיכים למעמד לטלפון.</p><a class="cta" href="https://tinkercad-ilanit.sitetargilim.chatgpt.site/">לקורס המלא ↖</a>';d.showModal();return}
 document.querySelector('#title').textContent=desc;
 area.innerHTML=steps.map(x=>'<p>'+x+'</p>').join('');
