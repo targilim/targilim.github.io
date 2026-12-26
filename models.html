@@ -7,22 +7,22 @@ nav>img{max-width:51%}nav a:last-child{width:min(190px,42%);display:block}nav a:
 <header><nav><img src="logo.png" alt="למידה מעוצבת – אילנית פניז׳ל גלמן"><a href="./">חזרה לדף הבית</a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></nav></header>
 <style>
 h1{font-size:clamp(32px,5vw,50px)}main{padding:26px 0}article{margin-top:26px}article button{padding:18px}article img{width:100%;height:155px;object-fit:contain;background:linear-gradient(145deg,#e6faf6,#eff5ff);border-radius:14px}dialog{width:min(860px,96%)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}canvas{width:100%;background:#edf8fa;border-radius:18px;touch-action:none;cursor:grab}label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}input{width:92px;padding:8px;border:1px solid #9cbdce;border-radius:10px;font:inherit;color:inherit}small{display:block}button:disabled{opacity:.45}#err{color:#a03232}dialog h2{margin-top:24px}@media(max-width:650px){.grid{grid-template-columns:1fr}canvas{display:block;max-width:255px;margin:auto}header nav a:nth-child(2){display:none}}
-</style>
-<main><a href="./">→ דף הבית</a><h1>מחוללי <em>תלת־ממד</em></h1><p>בחרו דגם, התאימו את המידות במילימטרים והורידו קובץ STL לפתיחה ב־Bambu Studio.</p><article></article></main>
-<dialog aria-labelledby="name"><form method="dialog"><button aria-label="סגירה">×</button></form><h2 id="name"></h2><div class="grid"><div><canvas width="720" height="510"></canvas><small>גררו את הדגם כדי לסובב אותו</small></div><div><div id="fields"></div><div id="err" role="alert"></div><button id="save">הורדת STL ↓</button><button id="reset">איפוס</button></div></div></dialog>
+[data-fmt]{padding:10px 14px;font-size:16px}[data-fmt="3mf"]{background:#00766e}#lid a{display:block;text-decoration:underline;margin:10px 0}#lid{margin:10px 0}dialog{max-height:94dvh}</style>
+<main><a href="./">→ דף הבית</a><h1>מחוללי <em>תלת־ממד</em></h1><p>בחרו דגם, התאימו את המידות במילימטרים והורידו קובץ STL או 3MF לפתיחה ב־Bambu Studio.</p><article></article></main>
+<dialog aria-labelledby="name"><form method="dialog"><button aria-label="סגירה">×</button></form><h2 id="name"></h2><div class="grid"><div><canvas width="720" height="510"></canvas><small>גררו את הדגם כדי לסובב אותו</small></div><div><div id="fields"></div><div id="err" role="alert"></div><b id="bodyLabel">גוף הקופסה</b><div><button data-fmt="stl">הורדת STL ↓</button><button data-fmt="3mf">הורדת 3MF ↓</button></div><div id="lid"><b>מכסה חיצוני · שפה 8 מ״מ</b><div><button data-lid data-fmt="stl">מכסה STL ↓</button><button data-lid data-fmt="3mf">מכסה 3MF ↓</button></div><a href="https://kufsa-studio.sitetargilim.chatgpt.site/" target="_blank" rel="noopener">למחולל המקורי עם כיתוב ופריסה ↖</a></div><small>קובץ 3MF מכיל את הדגם ללא הגדרות מדפסת.</small><button id="reset">איפוס</button></div></div></dialog>
 <footer><div>למידה מעוצבת · אילנית פניז׳ל גלמן</div></footer>
 <script>
 const $=s=>document.querySelector(s),dlg=$('dialog'),brands=$('nav').cloneNode(true);brands.children[1].remove();dlg.prepend(brands)
 const W='רוחב',D='עומק',H='גובה',T='עובי דופן',B='עובי בסיס',L='קוטר תחתון',U='קוטר עליון',O='קוטר חיצוני',I='קוטר פנימי'
 const tools=[
-['קופסה עם מכסה','מידות, כיתוב ומרווח למכסה תואם','box',[W,D,H,T,B],[120,80,48,3,3]],
+['קופסה עם מכסה','גוף ומכסה נפרדים עם מרווח לבחירה','box',[W,D,H,T,B,"מרווח לכל צד"],[120,80,48,3,3,0.35]],
 ['עציץ עם ניקוז','פתח ניקוז מרכזי ובחירת קוטר השפה','pot',[L,U,H,T,B,'קוטר ניקוז'],[65,94,78,2.4,3,8]],
 ['מעמד משושה לעפרונות','שינוי הרוחב בין הפאות וגובה המעמד','pencils',['בין פאות',H,T,B],[64,98,3,3]],
 ['מגש לחלקים קטנים','בסיס מלבני עם שוליים בגובה לבחירה','tray',[W,D,H,T,B],[140,95,22,3,3]],
 ['טבעת מרווח','בחירת קוטר החור ועובי הטבעת','ring',[O,I,H],[48,26,10]],
 ['מתאם צינורות','מעבר בין שני קטרים חיצוניים','adapter',[L,U,H,T],[60,40,55,2.4]]]
 function mesh(k,v){
-let [a,b,h,t,f,d]=v,n=96,rect=k===0||k===3,tri=[]
+let [a,b,h,t,f,d]=v;if(k===0){if(!Number.isFinite(d)||d<0||d>2||t>10||Math.max(a,b)+2*(t+d)>300||h<8)throw Error("לקופסה נדרש גובה של 8 מ״מ לפחות, דופן עד 10 מ״מ, מרווח 0–2 מ״מ ומכסה עד 300 מ״מ.");d=0;v=v.slice(0,5)}let unused,n=96,rect=k===0||k===3,tri=[]
 if(rect)n=4
 if(k===2){n=6;[a,h,t,f]=v;b=a}
 if(k===4){t=(a-b)/2;b=a}
@@ -45,11 +45,50 @@ let pts=faces.flat(),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),l=Math.min(...xs),r
 g.clearRect(0,0,w,h);let depth=f=>f.reduce((s,p)=>s+p[2],0)
 faces.sort((a,b)=>depth(a)-depth(b)).forEach(f=>{let [x,y,z]=normal(f);if(z<=0)return;g.beginPath();f.forEach(([a,b])=>g.lineTo(w/2+(a-(l+r)/2)*scale,h/2+(b-(u+v)/2)*scale));g.closePath();g.fillStyle=g.strokeStyle='hsl('+[201,163,213,185,234,176][k]+' 60% '+(42-11*x-25*y+9*z)+'%)';g.fill();g.stroke()})}
 let k,m,ang,el,canvas=$('canvas')
-function update(){try{m=mesh(k,[...document.querySelectorAll('input')].map(i=>i.valueAsNumber));draw(canvas,m,ang,el,k);$('#save').disabled=false;$('#err').textContent=''}catch(e){m=null;canvas.width=720;$('#save').disabled=true;$('#err').textContent=e.message}}
-function reset(){ang=.6;el=.52;$('#fields').innerHTML=tools[k][3].map((s,i)=>'<label>'+s+'<input type="number" min="1" max="300" step="any" value="'+tools[k][4][i]+'"></label>').join('');update()}
-tools.forEach(([title,desc,id,fields,v],j)=>{let card=document.createElement('button'),c=document.createElement('canvas');c.width=600;c.height=340;draw(c,mesh(j,v),.6,.53,j);card.innerHTML='<img alt="" src="'+c.toDataURL()+'"><strong>'+title+'</strong><span>'+desc+'</span><b>'+(j?'התאמת מידות ←':'לסטודיו הקופסאות ↖')+'</b>';card.onclick=()=>{if(!j){window.open('https://kufsa-studio.sitetargilim.chatgpt.site/','_blank','noopener');return}k=j;$('#name').textContent=title+' · מ״מ';reset();dlg.showModal()};$('article').append(card)})
+function update(){try{m=mesh(k,[...document.querySelectorAll('input')].map(i=>i.valueAsNumber));draw(canvas,m,ang,el,k);document.querySelectorAll('[data-fmt]').forEach(b=>b.disabled=false);$('#err').textContent=''}catch(e){m=null;canvas.width=720;document.querySelectorAll('[data-fmt]').forEach(b=>b.disabled=true);$('#err').textContent=e.message}}
+function reset(){ang=.6;el=.52;$('#fields').innerHTML=tools[k][3].map((s,i)=>'<label>'+s+'<input type="number" min="0" max="300" step="0.05" value="'+tools[k][4][i]+'"></label>').join('');update()}
+tools.forEach(([title,desc,id,fields,v],j)=>{let card=document.createElement('button'),c=document.createElement('canvas');c.width=600;c.height=340;draw(c,mesh(j,v),.6,.53,j);card.innerHTML='<img alt="" src="'+c.toDataURL()+'"><strong>'+title+'</strong><span>'+desc+'</span><b>'+('STL / 3MF · התאמת מידות ←')+'</b>';card.onclick=()=>{$('#lid').hidden=j!==0;$('#bodyLabel').hidden=j!==0;k=j;$('#name').textContent=title+' · מ״מ';reset();dlg.showModal()};$('article').append(card)})
 $('#fields').oninput=update;$('#reset').onclick=reset
 canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
 canvas.onpointermove=e=>{if(m&&canvas.hasPointerCapture(e.pointerId)){ang+=e.movementX*.015;el=Math.max(-1.5,Math.min(1.5,el+e.movementY*.015));draw(canvas,m,ang,el,k)}}
-$('#save').onclick=()=>{if(!m)return;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([stl(m)],{type:'model/stl'}));a.download=tools[k][2]+'.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function archive(files){
+ const enc=new TextEncoder(),parts=[],central=[]
+ const nums=(...fields)=>new Uint8Array(fields.flatMap(([x,n])=>Array.from({length:n},(_,i)=>x>>>(8*i)&255)))
+ let offset=0
+ for(const [path,str] of Object.entries(files)){
+  const name=enc.encode(path),data=enc.encode(str)
+  let crc=-1
+  for(const byte of data){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const shared=nums([20,2],[0,2],[0,2],[0,2],[33,2],[~crc,4],[data.length,4],[data.length,4],[name.length,2],[0,2])
+  parts.push(nums([0x04034b50,4]),shared,name,data)
+  central.push(nums([0x02014b50,4],[20,2]),shared,nums([0,2],[0,2],[0,2],[0,4],[offset,4]),name)
+  offset+=4+shared.length+name.length+data.length
+ }
+ const n=Object.keys(files).length
+ return new Blob([...parts,...central,nums([0x06054b50,4],[0,4],[n,2],[n,2],[central.reduce((s,a)=>s+a.length,0),4],[offset,4],[0,2])],{type:'model/3mf'})
+}
+function threeMF(faces,id){
+ const points=[],ids=new Map()
+ function index(v){let key=v.join(',');if(!ids.has(key)){ids.set(key,points.length);points.push(v)}return ids.get(key)}
+ const triangles=faces.map(f=>{let [a,b,c]=f.map(index);return '<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>'}).join('')
+ const vertices=points.map(([x,y,z])=>'<vertex x="'+x+'" y="'+y+'" z="'+z+'"/>').join('')
+ return archive({
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
+ '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
+ '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><object id="1" type="model" name="'+id+'"><mesh><vertices>'+vertices+'</vertices><triangles>'+triangles+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>'
+ })
+}
+function downloadModel(fmt,lid=false){
+ if(!m)return
+ let faces=lid?lidMesh():m,id=lid?'lid':tools[k][2],a=document.createElement('a')
+ a.href=URL.createObjectURL(fmt==='3mf'?threeMF(faces,id):new Blob([stl(faces)],{type:'model/stl'}))
+ a.download=id+'.'+fmt;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function lidMesh(){
+ const [w,d,h,t,f,g]=Array.from(document.querySelectorAll('input'),i=>i.valueAsNumber)
+ return mesh(3,[w+2*(t+g),d+2*(t+g),8+t,t,t])
+}
+for(const btn of document.querySelectorAll('[data-fmt]'))btn.onclick=()=>downloadModel(btn.dataset.fmt,btn.hasAttribute('data-lid'))
+
+
 </script></html>
