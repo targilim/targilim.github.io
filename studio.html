@@ -8,11 +8,12 @@
 #floating canvas{height:min(21vh,155px);width:51%;filter:none}
 html{scroll-padding-top:min(24vh,175px)}
 aside{padding-bottom:32px}}
-</style>
+[hidden]{display:none!important}</style>
 <header><div><a href="./"><img src="logo.png" alt="למידה מעוצבת"></a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></div></header>
-<main><div class="row"><a href="models.html?v=7">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
-<div class="grid"><aside><small>התאמה אישית</small><h1></h1><p id="hint"></p><p>המידות במילימטרים. השינויים מוצגים מיד.</p><div id="fields"></div><hr><label>צבע להמחשה<input type="color" id="paint" value="#32635f"></label><div id="err" role="alert"></div><hr><div id="label"></div><div class="downloads"><button id="three">הורדת 3MF ↓</button><button id="stl">הורדת STL ↓</button></div><p>הקובץ מכיל את הגאומטריה של החלק המוצג. את הצבע והגדרות ההדפסה בוחרים בתוכנת החיתוך.</p><button id="reset">איפוס מידות</button></aside>
+<main><div class="row"><a href="models.html?v=8">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
+<div class="grid"><aside><small>התאמה אישית</small><h1></h1><p id="hint"></p><p>המידות במילימטרים. השינויים מוצגים מיד.</p><div id="fields"></div><hr><label>צבע להמחשה<input type="color" id="paint" value="#32635f"></label><label id="rimControl" hidden>צבע המסגרת<input type="color" id="rimColor" value="#e39b39"></label><p id="colorInfo" hidden>ב־3MF נשמרים צבעי הגוף והמסגרת. STL כולל את הצורה בלבד.</p><div id="err" role="alert"></div><hr><div id="label"></div><div class="downloads"><button id="three">הורדת 3MF ↓</button><button id="stl">הורדת STL ↓</button></div><p>הקובץ מכיל את הגאומטריה של החלק המוצג. את הצבע והגדרות ההדפסה בוחרים בתוכנת החיתוך.</p><button id="reset">איפוס מידות</button></aside>
 <section><div class="row"><div><small>תצוגה חיה</small><h2></h2></div><div><button id="iso" class="active">תלת־ממד</button> <button id="flat">מבט על</button></div></div><div id="parts"></div><div class="stage"><canvas width="1080" height="760" aria-label="תצוגת הדגם"></canvas><b id="size"></b></div><div class="row"><p>גררו לסיבוב הדגם</p><label>תקריב <input type="range" id="zoom" min="65" max="180" value="100"></label></div><p id="note"></p></section></div><footer>למידה מעוצבת · אילנית פניז׳ל גלמן</footer></main><script>
+
 
 const round=x=>Math.round(x*10000)/10000,PI=Math.PI
 function oval(w,h=w,x=0,y=0,n=96,fn=()=>1){return Array.from({length:n},(_,i)=>{let a=2*PI*i/n,r=fn(a);return [x+w*r*Math.cos(a)/2,y+h*r*Math.sin(a)/2]})}
@@ -130,11 +131,27 @@ if(i===6){let base=rect(a,b,5),inside=rect(a-5,b-5,2.5)
 add('קופה',[[2.5,[base]],[c,[base,inside],true]])
 let coin=rect(d,5,2,0,7),txt=letters(s,a*.62,b*.24,0,-b*.2,true)
 add('מכסה',[[.7,[base,coin,...txt]],[3,[base,coin],false],[10,[rect(a-5-2*e,b-5-2*e,2.5),rect(a-10-2*e,b-10-2*e,1)],true]])}
-if(i===7){let tag=rect(a,b,5),hole=oval(d,d,7-a/2,3)
-add('תג שם',[[c,[tag,hole]],[c+1.2,decorated(i,V,s,a-21,(b-10)*.72,6,3),true]])
-let foot=rect(a+14,30,5)
-add('בסיס',[[3,[foot]],[9,[foot,rect(a+2*e,c+2*e)],true]])}
+if(i===7){
+let [symbol,shape,subtitle,frame]=V.slice(6),circle=shape==='עיגול',curved=circle||shape==='אליפסה',border=frame==='עם מסגרת'
+if(circle)b=a
+let outline=gap=>curved?oval(a-2*gap,b-2*gap,0,0,128):rect(a-2*gap,b-2*gap,6-gap)
+let hx=(curved?10:8)-a/2,tag=outline(0),hole=oval(d,d,hx,0),pad=border?2:0
+let right=(a/2-pad)*(curved?.77:.92),left=Math.max(hx+d/2+1.5,-right),w=right-left,x=(left+right)/2
+let height=(b-2*pad)*(curved?.54:.62),sub=subtitle.trim(),gap=1
+let glyphs=decorated(i,[symbol],s,w,sub?(height-gap)*.61:height,x,sub?(height*.39+gap*.61)/2:0)
+if(sub)glyphs.push(...letters(sub,w,(height-gap)*.39,x,-(height*.61+gap*.39)/2))
+let raised=border?[tag,outline(2),...glyphs]:glyphs
+add('תג שם',[[c,[tag,hole]],[c+1.2,raised,true]])
+if(border){
+let rx=a/2-2,ry=b/2-2
+for(let face of parts[0].f)if(face.some(p=>p[2]>c)&&face.some(([x,y])=>curved?(x/rx)**2+(y/ry)**2>.998:Math.hypot(Math.max(0,Math.abs(x)-rx+4),Math.max(0,Math.abs(y)-ry+4))>3.97))face.rim=true
+}
+let foot=rect(a+14,Math.max(30,b*.54),5)
+add('בסיס',[[3,[foot]],[9,[foot,rect(a+2*e,c+2*e+(border||b<32?1.2:0))],true]])}
 return parts}
+
+catalog[7].push(['צורת התג','מלבן עם פינות מעוגלות','אליפסה','עיגול'],['כותרת משנית',''],['מסגרת חיצונית','ללא מסגרת','עם מסגרת'])
+catalog[7][3]='בחרו צורה, הוסיפו שורת טקסט נוספת ומסגרת לפי רצונכם. החריץ בבסיס מותאם לעובי התג ולמסגרת.'
 
 
 const W='רוחב',D='עומק',H='גובה',T='עובי דופן',B='עובי בסיס',L='קוטר תחתון',U='קוטר עליון',O='קוטר חיצוני',I='קוטר פנימי'
@@ -168,19 +185,19 @@ function legacy(i,v){let part=[{name:i===0?'גוף הקופסה':tools[i][0],f:m
 if(i===0){let [w,d,h,t,f,g]=v;part.push({name:'מכסה',f:mesh(3,[w+2*(t+g),d+2*(t+g),8+t,t,t])})}return part}
 
 function dims(f){let lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x);for(let t of f)for(let v of t)for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],v[i]);hi[i]=Math.max(hi[i],v[i])}return hi.map((x,i)=>round(x-lo[i]))}
-function paint(canvas,part,angle,elev,color,zoom=1){
+function paint(canvas,part,angle,elev,color,zoom=1,rimColor="#dfa24c"){
 let {f,rot}=part,ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,pic=ctx.createImageData(W,H),pixels=pic.data,depth=new Float32Array(W*H).fill(-Infinity)
 let C=Math.cos(angle),S=Math.sin(angle),A=Math.sin(elev),B=Math.cos(elev)
 let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,maxZ=-Infinity
 function project([x,y,z]){maxZ=Math.max(maxZ,z);if(rot)[x,y,z]=[z,x,y];let u=x*C-y*S,v=-(x*S+y*C)*A-z*B,w=-(x*S+y*C)*B+z*A;left=Math.min(left,u);right=Math.max(right,u);top=Math.min(top,v);bottom=Math.max(bottom,v);return [u,v,w]}
 let tris=f.map(t=>t.map(project)),k=.81*zoom*Math.min(W/(right-left),H/(bottom-top)),ox=W/2-(left+right)*k/2,oy=H/2-(top+bottom)*k/2
-let rgb=color.slice(1).match(/../g).map(v=>parseInt(v,16))
+let rimRGB=rimColor.slice(1).match(/../g).map(v=>parseInt(v,16));let rgb=color.slice(1).match(/../g).map(v=>parseInt(v,16))
 for(let i=0;i<tris.length;i++){
 let t=tris[i],[x,y,z]=t[0],u=t[1][0]-x,v=t[1][1]-y,w=t[2][0]-x,r=t[2][1]-y,det=u*r-v*w
 if(det>=-1e-10)continue
 let n=normal(t),light=.78+.25*n[0]+.43*n[1]-.1*n[2]
 let accent=!rot&&f[i].every(p=>p[2]===maxZ)&&maxZ>0
-let [red,green,blue]=rgb.map(c=>Math.min(255,c*light+(accent?58:0)))
+let [red,green,blue]=(f[i].rim?rimRGB:rgb).map(c=>Math.min(255,c*light+(accent&&!f[i].rim?58:0)))
 x=x*k+ox;y=y*k+oy;u*=k;v*=k;w*=k;r*=k;det*=k*k
 let x0=Math.max(0,Math.ceil(x+Math.min(0,u,w))),x1=Math.min(W-1,Math.floor(x+Math.max(0,u,w))),y0=Math.max(0,Math.ceil(y+Math.min(0,v,r))),y1=Math.min(H-1,Math.floor(y+Math.max(0,v,r)))
 for(let j=y0;j<=y1;j++)for(let l=x0;l<=x1;l++){
@@ -209,15 +226,17 @@ function archive(files){
  const n=Object.keys(files).length
  return new Blob([...parts,...central,nums([0x06054b50,4],[0,4],[n,2],[n,2],[central.reduce((s,a)=>s+a.length,0),4],[offset,4],[0,2])],{type:'model/3mf'})
 }
-function threeMF(faces,id){
+function threeMF(faces,id,colors){
+ const mats=colors?'<basematerials id="2"><base name="Body" displaycolor="'+colors[0]+'"/><base name="Frame" displaycolor="'+colors[1]+'"/></basematerials>':''
+
  const points=[],ids=new Map()
  function index(v){let key=v.join(',');if(!ids.has(key)){ids.set(key,points.length);points.push(v)}return ids.get(key)}
- const triangles=faces.map(f=>{let [a,b,c]=f.map(index);return '<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"/>'}).join('')
+ const triangles=faces.map(f=>{let [a,b,c]=f.map(index);return '<triangle v1="'+a+'" v2="'+b+'" v3="'+c+'"'+(colors?' pid="2" p1="'+(f.rim?1:0)+'"':'')+'/>'}).join('')
  const vertices=points.map(([x,y,z])=>'<vertex x="'+x+'" y="'+y+'" z="'+z+'"/>').join('')
  return archive({
  '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>',
  '_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
- '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><object id="1" type="model" name="'+id+'"><mesh><vertices>'+vertices+'</vertices><triangles>'+triangles+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>'
+ '3D/3dmodel.model':'<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>'+mats+'<object id="1" '+(colors?'pid="2" pindex="0" ':'')+'type="model" name="'+id+'"><mesh><vertices>'+vertices+'</vertices><triangles>'+triangles+'</triangles></mesh></object></resources><build><item objectid="1"/></build></model>'
  })
 }
 
@@ -227,7 +246,7 @@ function redraw(){
 cancelAnimationFrame(frame)
 frame=requestAnimationFrame(()=>{if(!parts.length)return
 const current=parts[piece],color=$('#paint').value
-paint(cv,current,angle,el,color,$('#zoom').value/100)
+paint(cv,current,angle,el,color,$('#zoom').value/100,$('#rimColor').value)
 $('#size').innerHTML='<bdi dir="ltr">'+dims(current.f).join(' × ')+'</bdi> מ״מ'
 syncMini();pin();$('#label').textContent='ייצוא להדפסה · '+current.name
 $('#status').textContent='המחולל מוכן'
@@ -246,8 +265,15 @@ function generate(){
 updating=false
 try{
 let inputs=Array.from(document.querySelectorAll('#fields .control')),vals=inputs.map(t=>t.type==='number'?t.valueAsNumber:t.value)
-if(inputs.some(t=>!t.validity.valid))throw Error('הזינו מידות בטווח המסומן בכל שדה.')
-if(inputs.some(t=>t.type==='text'&&!t.value.trim()))throw Error('הקלידו כיתוב כדי להציג את הדגם.')
+
+if(id===7){
+const roundTag=vals[7]==='עיגול',rim=vals[9]==='עם מסגרת'
+inputs[2].parentElement.parentElement.hidden=roundTag
+inputs[1].parentElement.firstChild.textContent=roundTag?'קוטר תג':'רוחב תג'
+$('#rimControl').hidden=$('#colorInfo').hidden=!rim
+}
+if(inputs.some((t,i)=>!(id===7&&i===2&&vals[7]==='עיגול')&&!t.validity.valid))throw Error('הזינו מידות בטווח המסומן בכל שדה.')
+if(inputs.some((t,i)=>!(id===7&&i===8)&&t.type==='text'&&!t.value.trim()))throw Error('הקלידו כיתוב כדי להציג את הדגם.')
 parts=id<8?make(id,vals):legacy(id-8,vals)
 if(parts.some(p=>!p.f.length))throw Error('בדקו את המידות')
 $('#err').textContent=''
@@ -265,7 +291,7 @@ $('#three').disabled=$('#stl').disabled=true;$('#status').textContent='מעדכ�
 if(!updating){updating=true;requestAnimationFrame(generate)}
 }
 function openTool(){
-id=Math.max(0,catalog.findIndex(x=>x[0]===location.hash.slice(1)));switcher.value=catalog[id][0]
+$('#rimControl').hidden=$('#colorInfo').hidden=true;$('#rimColor').value='#e39b39';id=Math.max(0,catalog.findIndex(x=>x[0]===location.hash.slice(1)));switcher.value=catalog[id][0]
 piece=id===5?1:0;$('#parts').replaceChildren()
 let [slug,title,sub,hint,...fields]=catalog[id]
 document.title=title+' | למידה מעוצבת';$('h1').textContent=title;$('h2').textContent='הדגם שלך';$('#hint').textContent=hint
@@ -293,20 +319,20 @@ let wrap=document.createElement('div');wrap.append(label,bar);$('#fields').appen
 }else{
 label.className='wide'
 if(sel)fields[i].slice(1).forEach(x=>field.add(new Option(x,x)))
-else Object.assign(field,{type:'text',value:val,maxLength:id===4?24:12})
-field.oninput=autoPart;label.append(field);$('#fields').append(label)
+else Object.assign(field,{type:'text',value:val,maxLength:id===4||i===8?24:12})
+if(id===7&&i===8)field.placeholder='רשות · למשל כיתה ז׳';field.oninput=autoPart;label.append(field);$('#fields').append(label)
 }})
 $('#paint').value=['#c68042','#29675e','#ae5944','#31615d','#26635f','#c58847','#32605c','#367671'][id]||'#32605c'
 view();generate()
 }
 catalog.forEach(([slug,name])=>switcher.add(new Option(name,slug)))
 switcher.onchange=()=>location.hash=switcher.value
-onhashchange=openTool;$('#reset').onclick=openTool;$('#paint').oninput=redraw;$('#zoom').oninput=redraw
+onhashchange=openTool;$('#reset').onclick=openTool;$('#rimColor').oninput=()=>{choose(0)};$('#paint').oninput=redraw;$('#zoom').oninput=redraw
 $('#flat').onclick=()=>view(true);$('#iso').onclick=()=>view()
 let px,py
 cv.onpointerdown=e=>{px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)}
 cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId)){angle+=(e.clientX-px)*.012;el=Math.max(-PI/2,Math.min(PI/2,el+(e.clientY-py)*.012));px=e.clientX;py=e.clientY;$('#iso').classList.add('active');$('#flat').classList.remove('active');redraw()}}
-function save(ext){if(!parts.length||updating)return;let f=parts[piece].f,name=catalog[id][0]+'-'+(piece+1),a=document.createElement('a');a.href=URL.createObjectURL(ext==='3mf'?threeMF(f,name):new Blob([stl(f)],{type:'model/stl'}));a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+function save(ext){if(!parts.length||updating)return;let f=parts[piece].f,name=catalog[id][0]+'-'+(piece+1),a=document.createElement('a');a.href=URL.createObjectURL(ext==='3mf'?threeMF(f,name,id===7&&piece===0&&f.some(t=>t.rim)?[$('#paint').value,$('#rimColor').value]:null):new Blob([stl(f)],{type:'model/stl'}));a.download=name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 $('#three').onclick=()=>save('3mf');$('#stl').onclick=()=>save('stl');openTool()
 
 const floating=document.createElement('div'),mini=document.createElement('canvas'),caption=document.createElement('b')
