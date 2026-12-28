@@ -10,7 +10,7 @@ html{scroll-padding-top:min(24vh,175px)}
 aside{padding-bottom:32px}}
 [hidden]{display:none!important}</style>
 <header><div><a href="./"><img src="logo.png" alt="למידה מעוצבת"></a><a href="https://targilim.com" target="_blank" rel="noopener"><img src="targilim.png" alt="אתר תרגילים"></a></div></header>
-<main><div class="row"><a href="models.html?v=10">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
+<main><div class="row"><a href="models.html?v=11">→ לכל המחוללים</a><select id="switch" aria-label="מעבר בין מחוללים"></select><span id="status" role="status">המחולל מוכן</span></div>
 <div class="grid"><aside><small>התאמה אישית</small><h1></h1><p id="hint"></p><p>המידות במילימטרים. השינויים מוצגים מיד.</p><div id="fields"></div><hr><label>צבע להמחשה<input type="color" id="paint" value="#32635f"></label><label id="rimControl" hidden>צבע המסגרת<input type="color" id="rimColor" value="#e39b39"></label><p id="colorInfo" hidden>ב־3MF נשמרים צבעי הגוף והמסגרת. STL כולל את הצורה בלבד.</p><div id="err" role="alert"></div><hr><div id="label"></div><div class="downloads"><button id="three">הורדת 3MF ↓</button><button id="stl">הורדת STL ↓</button></div><p>הקובץ מכיל את הגאומטריה של החלק המוצג. את הצבע והגדרות ההדפסה בוחרים בתוכנת החיתוך.</p><button id="reset">איפוס מידות</button></aside>
 <section><div class="row"><div><small>תצוגה חיה</small><h2></h2></div><div><button id="iso" class="active">תלת־ממד</button> <button id="flat">מבט על</button></div></div><div id="parts"></div><div class="stage"><canvas width="1080" height="760" aria-label="תצוגת הדגם"></canvas><b id="size"></b></div><div class="row"><p>גררו לסיבוב הדגם</p><label>תקריב <input type="range" id="zoom" min="65" max="180" value="100"></label></div><p id="note"></p></section></div><footer>למידה מעוצבת · אילנית פניז׳ל גלמן</footer></main><script>
 
@@ -134,12 +134,14 @@ add('מכסה',[[.7,[base,coin,...txt]],[3,[base,coin],false],[10,[rect(a-5-2*e,
 if(i===7){
 let [symbol,shape,subtitle,frame,thickness]=V.slice(6),circle=shape==='עיגול',heart=shape==='לב',cloud=shape==='ענן',border=frame==='עם מסגרת'
 if(circle)b=a
-let tag=(heart||cloud)?silhouette(heart,a,b):shape==='מלבן עם פינות מעוגלות'?rect(a,b,6):oval(a,b,0,0,128)
-let inner=border?inset(tag,thickness):tag,cy=heart?-.045*b-(border?thickness*.3:0):cloud?-b*.07:0
+let rectangle=shape===catalog[7][11][1],vertical=rectangle&&V[14]==='אנכי · חור למטה',radius=Math.min(V[13]??6,a/2,b/2)
+function rounded(g){let pts=rect(a-2*g,b-2*g,Math.max(0,radius-g));return pts.filter(([x,y],i)=>{let q=pts[(i+1)%pts.length];return Math.hypot(q[0]-x,q[1]-y)>.0001})}
+let tag=(heart||cloud)?silhouette(heart,a,b):shape==='מלבן עם פינות מעוגלות'?rounded(0):oval(a,b,0,0,128)
+let inner=border?(rectangle?rounded(thickness):inset(tag,thickness)):tag,cy=heart?-.045*b-(border?thickness*.3:0):cloud?-b*.07:0
 let height=(b-2*(border?thickness:0))*(heart?.32:cloud?.39:circle?.52:shape==='אליפסה'?.51:.60)
 if(heart){let notch=Math.min(...inner.filter(p=>Math.abs(p[0])<.01&&p[1]>-b*.25).map(p=>p[1]));cy=Math.min(cy,notch-height/2-1)};let [hx,l,right]=fitTag(inner,d,cy,height,cloud)
 if(!Number.isFinite(hx)||right-l<9)throw Error('הגדילו את התג או הקטינו את המסגרת.')
-let hole=oval(d,d,hx,cy),w=right-l,x=(l+right)/2,sub=subtitle.trim(),gap=.85
+if(rectangle){hx=Math.max(hx,-a/2+d/2+3);l=Math.max(l,hx+d/2+1.3)};let hole=oval(d,d,hx,cy),w=right-l,x=(l+right)/2,sub=subtitle.trim(),gap=.85
 let glyphs=decorated(i,[symbol],s,w,sub?(height-gap)*.61:height,x,cy+(sub?(height*.39+gap*.61)/2:0))
 if(sub)glyphs.push(...letters(sub,w,(height-gap)*.39,x,cy-(height*.61+gap*.39)/2))
 if(V[11]==='ללא טקסט'||(!s.trim()&&!sub)){
@@ -159,8 +161,12 @@ let raised=border?[tag,inner,...glyphs]:glyphs
 add('תג שם',raised.length?[[c,[tag,hole]],[c+1.2,raised,true]]:[[c,[tag,hole]]])
 }
 if(border)rimFaces(parts[0].f,c)
-let foot=rect(a+14,Math.max(30,b*.54),5)
-add('בסיס',[[3,[foot]],[9,[foot,rect(a+2*e,c+2*e+(border||b<32?1.2:0))],true]])}
+if(vertical){
+for(let pt of new Set(parts[0].f.flat())){let x=pt[0];pt[0]=-pt[1];pt[1]=x}
+}
+let span=vertical?b:a
+let foot=rect(span+14,Math.max(30,(vertical?a:b)*.54),5)
+add('בסיס',[[3,[foot]],[9,[foot,rect(span+2*e,c+2*e+(vertical||border||b<32?1.2:0))],true]])}
 return parts}
 
 catalog[7].push(['צורת התג','מלבן עם פינות מעוגלות','אליפסה','עיגול'],['כותרת משנית',''],['מסגרת חיצונית','ללא מסגרת','עם מסגרת'])
@@ -223,6 +229,9 @@ catalog[7][11].push('לב','ענן');catalog[7].push(['עובי המסגרת',2,
 
 
 catalog[7].push(['סוג הכיתוב','בולט','שקוע','ללא טקסט'],['עומק השקיעה',.8,.4,1.2,.1])
+
+catalog[7].push(['רדיוס הפינות',6,0,16,.1],['כיוון התג','אופקי · חור משמאל','אנכי · חור למטה'])
+
 
 const W='רוחב',D='עומק',H='גובה',T='עובי דופן',B='עובי בסיס',L='קוטר תחתון',U='קוטר עליון',O='קוטר חיצוני',I='קוטר פנימי'
 const tools=[
@@ -338,6 +347,14 @@ let inputs=Array.from(document.querySelectorAll('#fields .control')),vals=inputs
 
 if(id===7){
 const roundTag=vals[7]==='עיגול',rim=vals[9]==='עם מסגרת'
+let rectangle=vals[7]===catalog[7][11][1],radius=inputs[13],wrap=radius.parentElement.parentElement,bar=wrap.querySelector('input[type=range]'),limit=Math.min(vals[1],vals[2])/2
+wrap.hidden=inputs[14].parentElement.hidden=!rectangle
+if(limit>=13&&limit<=25){
+let maximum=+radius.value===+radius.max
+radius.max=bar.max=limit;bar.step='any'
+if(maximum||+radius.value>limit)radius.value=bar.value=vals[13]=limit
+radius.parentElement.querySelector('span').textContent='0–'+limit
+}
 inputs[2].parentElement.parentElement.hidden=roundTag;inputs[10].parentElement.parentElement.hidden=!rim
 inputs[0].parentElement.hidden=inputs[8].parentElement.hidden=vals[11]==='ללא טקסט'
 inputs[12].parentElement.parentElement.hidden=vals[11]!=='שקוע'
@@ -387,8 +404,11 @@ let unit=document.createElement('span');unit.textContent=min+'–'+max;label.app
 Object.assign(field,{type:'number',required:true,min,max,step:'any',value:val})
 label.append(field)
 let bar=document.createElement('input');Object.assign(bar,{type:'range',min,max,step,value:val});bar.setAttribute('aria-label',name+' · מחוון')
-bar.oninput=()=>{field.value=bar.value;autoPart()};field.oninput=()=>{bar.value=field.value;autoPart()}
-let wrap=document.createElement('div');wrap.append(label,bar);$('#fields').append(wrap)
+if(id===7&&i===13){
+let full=document.createElement('button');full.textContent='עיגול מרבי';full.type='button';full.onclick=()=>{bar.value=field.value=field.max;autoPart()};label.after(full);label._full=full
+}
+bar.oninput=()=>{field.value=(id===7&&i===13&&bar.value!==bar.max)?Math.round(+bar.value*10)/10:bar.value;autoPart()};field.oninput=()=>{bar.value=field.value;autoPart()}
+let wrap=document.createElement('div');wrap.append(label,bar);if(label._full)wrap.append(label._full);$('#fields').append(wrap)
 }else{
 label.className='wide'
 if(sel)fields[i].slice(1).forEach(x=>field.add(new Option(x,x)))
@@ -397,6 +417,14 @@ if(id===7&&i===8)field.placeholder='רשות · למשל כיתה ז׳';field.on
 }})
 $('#paint').value=['#c68042','#29675e','#ae5944','#31615d','#26635f','#c58847','#32605c','#367671'][id]||'#32605c'
 
+if(id===7){
+let example=document.createElement('button');example.className='wide';example.style.order=-2;example.textContent='תג כמו בתמונה · קצוות חצי־עגולים'
+example.onclick=()=>{
+let controls=document.querySelectorAll('#fields .control')
+for(let [i,value] of [[1,75],[2,30],[4,6],[6,'ללא'],[7,catalog[7][11][1]],[9,'ללא מסגרת'],[11,'ללא טקסט'],[14,'אנכי · חור למטה']]){
+let f=controls[i];f.value=value;if(f.type==='number')f.parentElement.nextElementSibling.value=value}
+controls[13].value=controls[13].max;piece=0;view(true);schedule()}
+$('#fields').append(example)}
 view();generate()
 }
 catalog.forEach(([slug,name])=>switcher.add(new Option(name,slug)))
@@ -419,6 +447,7 @@ function pin(){
 floating.hidden=cv.getBoundingClientRect().bottom>65||!parts.length
 }
 addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);pin()
+
 
 
 </script></html>
